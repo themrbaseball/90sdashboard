@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dot Matrix News</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dot Matrix">
+<meta name="theme-color" content="#008080">
+<link rel="apple-touch-icon" href="apple-touch-icon-90s.png">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#008080;font-family:Tahoma,Verdana,Arial,sans-serif;font-size:11px;color:#000}
+body{display:grid;grid-template-columns:.9fr 1.1fr;grid-template-rows:1fr auto;gap:8px 12px;padding:calc(env(safe-area-inset-top,0px) + 8px) calc(env(safe-area-inset-right,0px) + 10px) calc(env(safe-area-inset-bottom,0px) + 0px) calc(env(safe-area-inset-left,0px) + 10px)}
+#lc,#right{min-height:0;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+#lc{grid-column:1}#right{grid-column:2}
+.w{background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf;padding:2px}
+.t{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700;padding:2px 3px 2px 5px;display:flex;justify-content:space-between;align-items:center}
+.t span{display:inline-flex;gap:2px}
+.t i{font-style:normal;width:14px;height:11px;background:#c0c0c0;color:#000;border:1px solid;border-color:#fff #404040 #404040 #fff;font-size:9px;line-height:10px;text-align:center}
+.bd{padding:6px}
+.sk{border:2px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #404040}
+.lcd{background:#000;color:#39ff6a;font-family:VT323,"Courier New",monospace}
+.bt{font:inherit;font-weight:700;color:#000;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080;padding:3px 7px;white-space:nowrap;cursor:pointer}
+.bt.d,.rb.on{border-color:#404040 #fff #fff #404040;box-shadow:inset 1px 1px #808080;background:#dcdcdc}
+.row{display:flex;gap:6px}
+.clk{flex:1.5;padding:2px 8px}
+#clock{font-size:46px;line-height:.9;letter-spacing:1px}
+#date{font-size:15px;color:#9affb4}
+.tmp{flex:1;padding:2px 8px;color:#ffe600;text-align:right}
+#temp{font-size:46px;line-height:.9}
+#wx{font-size:10px;margin-top:5px}
+#news{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#news .bd{flex:1;min-height:0;overflow:hidden}
+#nl{background:#fff;padding:4px 6px;height:100%;overflow:hidden}
+#nl p{padding:4px 0;border-bottom:1px dotted #808080;font-size:11px}
+#nl a{color:#00f;text-decoration:underline;display:block}
+#nl p:first-child a{font-weight:700;font-size:12.5px}
+#nl p:first-child a::before{content:"NEW!";background:#f00;color:#fff;font-size:9px;padding:0 3px;margin-right:4px;display:inline-block}
+#cab{flex:none}
+#np{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;min-height:52px}
+#np small{font-size:14px;color:#2fb552;display:block;line-height:1}
+#npn{font-size:26px;line-height:1;text-transform:uppercase}
+#npn::before{content:">> "}
+#nps{font-size:15px;color:#9affb4;line-height:1}
+#eq{display:flex;gap:2px;align-items:flex-end;height:34px}
+#eq i{display:block;width:5px;background:linear-gradient(#f00,#ff0 40%,#0f0)}
+#radios{display:flex;gap:5px;margin-top:6px}
+.rb{flex:1;min-width:0;font:inherit;font-weight:700;color:#000;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080;padding:4px 3px;white-space:nowrap;cursor:pointer;text-align:center}
+.rb em{font-style:normal;margin-right:4px}
+.rb span{text-transform:uppercase}
+#kr{display:flex;align-items:center;gap:6px;margin-top:6px}
+.tr{flex:1;height:6px;position:relative;cursor:pointer;background:#fff}
+.tr u{position:absolute;top:-7px;width:9px;height:18px;margin-left:-4px;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080}
+#nd{left:50%;transition:left .4s}
+#scores{flex:1;min-height:0;overflow:hidden}
+#chips{display:flex;gap:2px;align-items:flex-end;margin-bottom:-2px;position:relative;z-index:1}
+.ch{font:inherit;color:#000;padding:3px 8px;border:2px solid;border-color:#fff #404040 transparent #fff;background:#c0c0c0;border-radius:3px 3px 0 0;cursor:pointer}
+.ch.on{font-weight:700;padding-bottom:5px}
+#pg{order:99;margin-left:auto;font-size:10px;padding-bottom:3px}
+.pn{background:#fff;padding:5px}
+#gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.g{display:grid;grid-template-columns:38px 1fr 20px;align-items:center;gap:0 5px;background:#f4f4f4;border:1px solid #808080;padding:3px 5px;font-size:12px}
+.g .lg{grid-row:span 2;font-weight:700;font-size:9px;color:#000080}
+.g .n{font-weight:700}.g .s{text-align:right;font-weight:700}
+.g .st{grid-column:2/4;font-size:10px;color:#444;border-top:1px dotted #808080;margin-top:1px;padding-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g.live .st{color:#c00;font-weight:700}
+.g.fin .n.l,.g.fin .s.l{opacity:.5}
+#msg{grid-column:1/4;color:#444}
+#player{display:none;flex:1;min-height:0;flex-direction:column}
+#player .bd{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px}
+#player iframe{flex:1;min-height:0;width:100%;border:2px solid;border-color:#808080 #fff #fff #808080;background:#fff}
+#player a{color:#00f;font-size:10px;text-align:center}
+#right.radio #scores{display:none}
+#right.radio #player{display:flex}
+body.off #lc,body.off #scores,body.off #player,body.off #np,body.off #radios,body.off #kr>*:not(#kp){opacity:0;pointer-events:none}
+#panel{grid-column:1/3;height:32px;margin:0 -10px;padding:0 6px;background:#c0c0c0;border-top:2px solid #fff;box-shadow:0 -1px #dfdfdf;display:flex;align-items:center;gap:6px}
+.lg4{display:inline-grid;grid-template-columns:7px 7px;gap:1px;margin-right:5px;vertical-align:middle}
+.lg4 i{display:block;width:7px;height:7px}
+#logo{width:200px;text-align:left}
+#tray{margin-left:auto;padding:3px 10px;background:#c0c0c0}
+</style>
+</head>
+<body>
+<div id="lc">
+<div class="w"><div class="t">Time &amp; Weather<span><i>_</i><i>&#9633;</i><i>x</i></span></div><div class="bd"><div class="row"><div class="sk lcd clk"><div id="clock"></div><div id="date"></div></div><div class="sk lcd tmp"><div id="temp">--&deg;</div></div></div><div id="wx">Loading weather</div></div></div>
+<div class="w" id="news"><div class="t">Headlines<span><i>_</i><i>&#9633;</i><i>x</i></span></div><div class="bd"><div class="sk" id="nl"></div></div></div>
+</div>
+<div id="right">
+<div class="w" id="cab"><div class="t">Dot Matrix Radio<span><i>_</i><i>&#9633;</i><i>x</i></span></div><div class="bd">
+<div class="sk lcd" id="np"><div><small>NOW PLAYING</small><div id="npn">Pick a channel</div><div id="nps">Tap a button below</div></div><div id="eq"><i style="height:12px"></i><i style="height:26px"></i><i style="height:18px"></i><i style="height:34px"></i><i style="height:14px"></i><i style="height:24px"></i><i style="height:30px"></i><i style="height:10px"></i></div></div>
+<div id="radios"></div>
+<div id="kr"><button class="bt" id="kp" type="button">POWER</button><button class="bt" id="kb" type="button">&lt;&lt;</button><button class="bt" id="kt" type="button">&gt;&gt;</button><span>Vol</span><div class="sk tr" id="kv"><u id="vt"></u></div><span>Tune</span><div class="sk tr" id="dial"><u id="nd"></u></div></div>
+</div></div>
+<div class="w" id="scores"><div class="t">Scores<span><i>_</i><i>&#9633;</i><i>x</i></span></div><div class="bd" style="padding-top:5px"><div id="chips"><span id="pg"></span></div><div class="sk pn"><div id="gl"><div id="msg">Loading scores</div></div></div></div></div>
+<div class="w" id="player"><div class="t">Dot Matrix Radio<span><i>_</i><i>&#9633;</i><i>x</i></span></div><div class="bd"><iframe id="pf" title="Radio player" allow="autoplay"></iframe><a id="pl" target="_blank" rel="noopener">Not loading? Open in iHeart</a></div></div>
+</div>
+<footer id="panel"><button class="bt" type="button" style="font-size:12px"><span class="lg4"><i style="background:#f33"></i><i style="background:#3c3"></i><i style="background:#36f"></i><i style="background:#fc0"></i></span>Start</button><div class="bt d" id="logo">Dot Matrix News</div><div class="sk" id="tray"></div></footer>
+<script>
+// ---- Settings: edit these ----
+var LAT=37.69, LON=-97.34;               // Wichita, KS
+var LEAGUES=[["MLB","baseball/mlb"],["WSU","baseball/college-baseball",["Wichita State"],"groups=50&limit=500"],["NFL","football/nfl"],["NBA","basketball/nba"],["NHL","hockey/nhl"],["NCAAM","basketball/mens-college-basketball"]];  // [label, ESPN path, optional team-name filter, optional extra query]
+var FAVORITES=[];                        // team abbreviations to list first, e.g. ["KC","WSU","KU"]
+var PAGE_SIZE=6, SCORE_SECONDS=10;        // games shown at once, and seconds per page
+var FEEDS=["https://feeds.npr.org/1001/rss.xml","http://feeds.bbci.co.uk/news/rss.xml","https://www.espn.com/espn/rss/news"];
+var LEAD_FEED="https://www.mlb.com/astros/feeds/news/rss.xml";  // always the top headline
+var STATIONS=[["Astros","https://www.iheart.com/live/sportstalk-790-2257/","SportsTalk 790 \u00b7 Houston",18],["Old Rock","https://www.iheart.com/live/classic-rock-104-5-8789/","Classic Rock 104.5 \u00b7 Wichita",72],["Alt Rock","https://www.iheart.com/live/alt-1073-949/","Alt 107.3",86],["WSU","https://www.iheart.com/live/1240-975-kfh-11138/","KFH 97.5 \u00b7 1240 Wichita",56]];  // [button label, iHeart live page, line under the name, needle position on the dial in %]
+// -------------------------------
+var $=function(i){return document.getElementById(i)};
+function tick(){var d=new Date();$("clock").textContent=d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});$("date").textContent=d.toLocaleDateString([], {weekday:"long",month:"short",day:"numeric"});$("tray").textContent=$("clock").textContent}
+tick();setInterval(tick,10000);
+
+var WC={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",71:"Light snow",73:"Snow",75:"Heavy snow",80:"Showers",81:"Showers",82:"Heavy showers",95:"Thunderstorms",96:"Thunderstorms, hail",99:"Thunderstorms, hail"};
+function weather(){
+  fetch("https://api.open-meteo.com/v1/forecast?latitude="+LAT+"&longitude="+LON+"&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=1")
+  .then(function(r){return r.json()}).then(function(j){
+    var c=j.current,d=j.daily;
+    $("temp").textContent=Math.round(c.temperature_2m)+"\u00b0";
+    $("wx").textContent=(WC[c.weather_code]||"Weather")+" \u00b7 feels "+Math.round(c.apparent_temperature)+"\u00b0 \u00b7 H "+Math.round(d.temperature_2m_max[0])+"\u00b0 L "+Math.round(d.temperature_2m_min[0])+"\u00b0 \u00b7 rain "+d.precipitation_probability_max[0]+"%";
+  }).catch(function(){$("wx").textContent="Weather unavailable. Retrying soon."});
+}
+
+function getDay(l,d){
+  var qs=[];if(l[3])qs.push(l[3]);if(d)qs.push("dates="+d);
+  return fetch("https://site.api.espn.com/apis/site/v2/sports/"+l[1]+"/scoreboard"+(qs.length?"?"+qs.join("&"):""))
+  .then(function(r){return r.json()}).then(function(j){
+    return (j.events||[]).map(function(e){
+      var c=e.competitions[0],t=e.status.type;
+      var a=c.competitors.filter(function(x){return x.homeAway==="away"})[0],h=c.competitors.filter(function(x){return x.homeAway==="home"})[0];
+      return {id:e.id,lg:l[0],a:a,h:h,state:t.state,detail:t.shortDetail,date:e.date};
+    }).filter(function(g){return !l[2]||l[2].some(function(w){return [g.a,g.h].some(function(x){return ((x.team.location||"")+" "+(x.team.displayName||"")).indexOf(w)>-1})})});
+  }).catch(function(){return []});
+}
+function ymd(d){return d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)}
+function fetchLeague(l){
+  var q=[getDay(l,"")];
+  if(new Date().getHours()<12){var y=new Date();y.setDate(y.getDate()-1);q.push(getDay(l,ymd(y)))}
+  return Promise.all(q).then(function(r){var seen={},out=[];[].concat.apply([],r).forEach(function(g){if(!seen[g.id]){seen[g.id]=1;out.push(g)}});return out});
+}
+function fav(g){return FAVORITES.indexOf(g.a.team.abbreviation)>-1||FAVORITES.indexOf(g.h.team.abbreviation)>-1}
+function lo(g){for(var i=0;i<LEAGUES.length;i++)if(LEAGUES[i][0]===g.lg)return i;return 99}
+function rank(g){var am=new Date().getHours()<12;return (fav(g)?0:10)+(g.state==="in"?0:am?(g.state==="post"?1:2):(g.state==="pre"?1:2))}
+var GAMES=[],flt="ALL",spage=0;
+function scores(){
+  Promise.all(LEAGUES.map(fetchLeague)).then(function(all){
+    var gs=[].concat.apply([],all),now=Date.now();
+    GAMES=gs.filter(function(g){return g.state!=="post"||fav(g)||now-new Date(g.date)<864e5}).sort(function(x,y){return rank(x)-rank(y)||lo(x)-lo(y)||new Date(x.date)-new Date(y.date)});
+    drawScores();
+  });
+}
+function drawScores(){
+  var now=new Date(),td=now.toDateString(),am=now.getHours()<12,yd=new Date(now.getTime()-864e5).toDateString();
+  var gs=GAMES.filter(function(g){return flt==="ALL"?(g.state==="in"||new Date(g.date).toDateString()===td||(am&&g.state==="post"&&new Date(g.date).toDateString()===yd)):g.lg===flt});
+  var pages=Math.max(1,Math.ceil(gs.length/PAGE_SIZE));
+  spage%=pages;
+  $("pg").textContent=pages>1?(spage+1)+"/"+pages:"";
+  gs=gs.slice(spage*PAGE_SIZE,(spage+1)*PAGE_SIZE);
+  var box=$("gl");box.textContent="";
+  if(!gs.length){var m=document.createElement("div");m.id="msg";m.textContent=flt==="ALL"?"No games today.":"No games right now.";box.appendChild(m);return}
+  gs.forEach(function(g){
+    var d=document.createElement("div");d.className="g "+(g.state==="in"?"live":g.state==="post"?"fin":"");
+    var aw=+g.a.score>+g.h.score,hw=+g.h.score>+g.a.score,pre=g.state==="pre";
+    function cell(cls,txt){var x=document.createElement("div");x.className=cls;x.textContent=txt;d.appendChild(x);return x}
+    cell("lg",g.lg);
+    cell("n"+(g.state==="post"&&!aw?" l":""),g.a.team.abbreviation);
+    cell("s"+(g.state==="post"&&!aw?" l":""),pre?"":g.a.score);
+    cell("n"+(g.state==="post"&&!hw?" l":""),g.h.team.abbreviation);
+    cell("s"+(g.state==="post"&&!hw?" l":""),pre?"":g.h.score);
+    cell("st",g.detail);
+    box.appendChild(d);
+  });
+}
+var chips=[];
+["ALL"].concat(LEAGUES.map(function(l){return l[0]})).forEach(function(name){
+  var b=document.createElement("button");b.type="button";b.className="ch"+(name==="ALL"?" on":"");b.textContent=name==="ALL"?"All":name;
+  b.onclick=function(){flt=name;spage=0;chips.forEach(function(c){c.classList.remove("on")});b.classList.add("on");drawScores()};
+  chips.push(b);$("chips").insertBefore(b,$("pg"));
+});
+setInterval(function(){spage++;drawScores()},SCORE_SECONDS*1000);
+
+var lead=[],rest=[],page=0;
+function pull(u){return fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(u)).then(function(r){return r.json()}).then(function(j){return (j.items||[]).slice(0,6).map(function(x){return {t:x.title,l:x.link}})}).catch(function(){return []})}
+function news(){
+  Promise.all([LEAD_FEED].concat(FEEDS).map(pull)).then(function(all){
+    var o=[],i=0;
+    while(o.length<9&&i<6){for(var f=1;f<all.length;f++){if(all[f][i])o.push(all[f][i])}i++}
+    if(all[0].length||o.length){lead=all[0];rest=o.slice(0,9);page=0;showNews()}
+  });
+}
+function showNews(){
+  var box=$("nl");box.textContent="";
+  var n=lead.length?3:4,list=[];
+  if(lead.length)list.push(lead[page%lead.length]);
+  for(var k=0;k<n&&rest.length;k++)list.push(rest[(page*n+k)%rest.length]);
+  list.forEach(function(it){var p=document.createElement("p"),a=document.createElement("a");a.textContent=it.t;if(it.l){a.href=it.l;a.target="_blank";a.rel="noopener"}p.appendChild(a);box.appendChild(p)});
+  page++;
+}
+setInterval(showNews,12000);
+
+weather();scores();news();
+setInterval(weather,15*60000);setInterval(scores,60000);setInterval(news,10*60000);
+var rt=$("right"),pf=$("pf"),cur=-1,ld=-1,bs=[],kt=$("kt"),ns=STATIONS.length;
+function npUpdate(){
+  var st=ld<0?null:STATIONS[ld];
+  $("npn").textContent=st?st[0]:"Pick a channel";
+  $("nps").textContent=st?st[2]:"Tap a button below";
+  $("nd").style.left=(st?st[3]:50)+"%";
+  bs.forEach(function(x,j){x.classList.toggle("on",j===ld)});
+}
+function show(i){
+  cur=i;rt.classList.add("radio");
+  if(ld!==i){pf.src=STATIONS[i][1]+"?embed=true";ld=i}
+  $("pl").href=STATIONS[i][1];npUpdate();
+}
+function hide(){cur=-1;rt.classList.remove("radio")}
+STATIONS.forEach(function(st,i){
+  var b=document.createElement("button"),e=document.createElement("em");
+  b.className="rb";b.type="button";e.textContent=i+1;b.appendChild(e);var t=document.createElement("span");t.textContent=st[0];b.appendChild(t);
+  b.onclick=function(){if(cur===i)hide();else show(i)};
+  bs.push(b);$("radios").appendChild(b);
+});
+npUpdate();
+// Buttons: << and >> change channel, Power turns the display and radio off, the Vol slider only moves for show
+kt.onclick=function(){show((ld+1)%ns)};
+$("kb").onclick=function(){show(ld<=0?ns-1:ld-1)};
+var kv=$("kv"),vt=$("vt"),vol=3,kp=$("kp");
+function volDraw(){vt.style.left=(8+vol*17)+"%"}
+volDraw();
+kv.onclick=function(){vol=(vol+1)%6;volDraw()};
+kp.onclick=function(){
+  var off=document.body.classList.toggle("off");
+  kp.classList.toggle("d",off);
+  if(off){hide();pf.src="about:blank";ld=-1;npUpdate()}
+};
+// Keep the screen on where Safari allows it
+function wake(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){})}catch(e){}}
+wake();document.addEventListener("visibilitychange",function(){if(!document.hidden)wake()});
+</script>
+</body>
+</html>
